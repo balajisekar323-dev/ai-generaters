@@ -1,0 +1,13 @@
+{
+  "name": "ai-caption-generator",
+  "version": "1.0.0",
+  "description": "AI Caption Generator - Extract audio from videos and generate captions using Gemini API",
+  "scripts": {
+    "dev": "cd frontend && npm run dev",
+    "build": "cd frontend && npm run build",
+    "lint": "cd frontend && npm run lint",
+    "preview": "cd frontend && npm run preview"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
