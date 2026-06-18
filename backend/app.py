@@ -21,7 +21,12 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.get("/health")
+async def health_check():
+    return {"status": "ok"}
+
 @app.post("/generate")
+@app.post("/api/generate")
 async def generate(file: UploadFile = File(...)):
     video_path = f"temp_{file.filename}"
 

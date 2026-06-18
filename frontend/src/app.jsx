@@ -20,16 +20,41 @@ function App() {
     if (!file) return setError('Please select a video file')
     setLoading(true)
     setError(null)
+
+    const form = new FormData()
+    form.append('file', file)
+
+    const requestBody = {
+      method: 'POST',
+      body: form,
+    }
+
+    const endpoints = ['/api/generate', 'http://127.0.0.1:8000/generate', 'http://127.0.0.1:8000/api/generate']
+    let lastError = null
+
     try {
-      const form = new FormData()
-      form.append('file', file)
+      let res
+      for (const endpoint of endpoints) {
+        try {
+          res = await fetch(endpoint, requestBody)
+          break
+        } catch (err) {
+          lastError = err
+        }
+      }
 
-      const res = await fetch('/api/generate', {
-        method: 'POST',
-        body: form,
-      })
+      if (!res) {
+        throw new Error(lastError ? lastError.message : 'Unable to reach the backend API')
+      }
 
-      const data = await res.json()
+      const text = await res.text()
+      let data
+      try {
+        data = JSON.parse(text)
+      } catch (e) {
+        data = { result: text }
+      }
+
       if (!res.ok) {
         const message = data.detail || data.error || `Server error ${res.status}`
         throw new Error(message)
@@ -46,7 +71,7 @@ function App() {
 
       setResult(parsed)
     } catch (err) {
-      setError(err.message)
+      setError(err.message || 'Failed to upload video and generate captions')
     } finally {
       setLoading(false)
     }

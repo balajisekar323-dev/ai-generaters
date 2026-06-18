@@ -12,6 +12,7 @@ API_KEY = os.getenv("GEMINI_API_KEY")
 
 def _mock_generate():
     return {
+        "language": "English",
         "hooks": [
             "Use this visual hook to grab attention immediately.",
             "Start with a surprising fact from the video.",
@@ -59,8 +60,9 @@ else:
 
 
 def generate_caption_hook(video_path):
+    # Return structured JSON from the mock
     if model is None:
-        return {"result": json.dumps(_mock_generate())}
+        return {"result": _mock_generate()}
 
     try:
         uploaded_file = genai.upload_file(video_path)
@@ -91,8 +93,11 @@ If the video contains multiple languages, choose the primary spoken language and
             prompt
         ])
 
-        return {
-            "result": response.text
-        }
+        # Try to parse the model text as JSON to return a structured object
+        try:
+            parsed = json.loads(response.text)
+            return {"result": parsed}
+        except Exception:
+            return {"result": response.text}
     except Exception:
-        return {"result": json.dumps(_mock_generate())}
+        return {"result": _mock_generate()}
