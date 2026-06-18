@@ -29,7 +29,7 @@ function App() {
       body: form,
     }
 
-    const endpoints = ['/api/generate', 'http://127.0.0.1:8000/generate', 'http://127.0.0.1:8000/api/generate']
+    const endpoints = ['/api/generate', 'http://127.0.0.1:8000/api/generate']
     let lastError = null
 
     try {
@@ -47,29 +47,13 @@ function App() {
         throw new Error(lastError ? lastError.message : 'Unable to reach the backend API')
       }
 
-      const text = await res.text()
-      let data
-      try {
-        data = JSON.parse(text)
-      } catch (e) {
-        data = { result: text }
-      }
-
+      const data = await res.json()
       if (!res.ok) {
         const message = data.detail || data.error || `Server error ${res.status}`
         throw new Error(message)
       }
 
-      let parsed = data.result
-      if (typeof parsed === 'string') {
-        try {
-          parsed = JSON.parse(parsed)
-        } catch (e) {
-          // keep raw text
-        }
-      }
-
-      setResult(parsed)
+      setResult(data)
     } catch (err) {
       setError(err.message || 'Failed to upload video and generate captions')
     } finally {

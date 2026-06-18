@@ -1,6 +1,5 @@
-fastapi
-uvicorn
-python-multipart
-google-generativeai
-python-dotenv
-ffmpeg-python
+Flask>=2.4
+Flask-Cors>=3.1.0
+google-ai-generativelanguage>=0.6.15
+python-dotenv>=1.0.0
+ffmpeg-python>=0.2.0

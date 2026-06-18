@@ -8,9 +8,8 @@ export default defineConfig({
     proxy: {
       // Proxy API requests during development to the backend
       '/api': {
-        target: 'http://localhost:8000',
+        target: 'http://localhost:5000',
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/api/, ''),
       },
     },
   },
